@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Resume Engine — Scott Rallya</title>
+<!-- Derived from profile/experience-ledger.v1.yaml sha256:bab1fd3f393760624f5aade10987f93d156b4f3104267ecfe29ff8205b534513 and resume_engine/projections.v1.yaml sha256:9aff224762de7fe4b1587a88c49d688f290438d850373139f84f3c6660c4bc68. Never hand-edit. -->
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; margin: 0; background: #fdfdfb; color: #1c1c22; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 28px; }
+  h1 { font-weight: normal; letter-spacing: .5px; }
+  h2 { font-weight: normal; border-bottom: 1px solid #d8d4c8; padding-bottom: 4px; margin-top: 36px; }
+  .muted { color: #6b6b72; font-size: .9em; }
+  .mono { font-family: ui-monospace, monospace; font-size: .82em; }
+  table { border-collapse: collapse; width: 100%; font-size: .92em; }
+  th { text-align: left; border-bottom: 1px solid #c8c4b8; padding: 6px 8px; font-weight: normal; }
+  td { border-bottom: 1px solid #e8e4d8; padding: 7px 8px; vertical-align: top; }
+  .pipeline { background: #f4f2ea; border: 1px solid #d8d4c8; border-radius: 6px;
+              padding: 16px 20px; font-family: ui-monospace, monospace; font-size: .85em; white-space: pre; overflow-x: auto; }
+  .claim { font-size: 1.1em; border-left: 3px solid #8a6d1a; padding-left: 16px; }
+  .stamp { border-top: 1px solid #d8d4c8; margin-top: 40px; padding-top: 10px;
+           font-family: ui-monospace, monospace; font-size: .72em; color: #8a8a92; }
+  @media print { body { background: #fff; } .wrap { padding: 0; } }
+</style></head><body><div class="wrap">
+<h1>The Resume Engine</h1>
+<p class="muted">Scott Rallya · Hearth &amp; Code · ledger updated 2026-12-06</p>
+<p class="claim">My resume is generated from a provenance-bearing work ledger; here is the code.</p>
+<p>Most resumes are assertions. This one is a derivation. Work experience lives in one
+append-only ledger where every entry carries its evidence locators: repositories, commits,
+file digests, canonical fact ids. Targeted resumes are projections of that ledger, one per
+audience. The ledger is canonical; the resume is generated, digest-stamped, and never
+hand-patched. When a rendered resume and the ledger disagree, the ledger is right and the
+resume is re-derived.</p>
+
+<h2>The pipeline</h2>
+<div class="pipeline">experience-ledger.v1.yaml (append-only, evidence-bearing)
+        │  validate: schema · evidence · git-prefix append-only check
+        ▼
+projections.v1.yaml (audience selection; never edits the ledger)
+        │  render: deterministic, no wall-clock
+        ▼
+artifacts/resume-engine/&lt;audience&gt;/ (resume.md · resume.html · manifest.json)
+        │  check: re-derive and compare bytes
+        ▼
+drift fails loudly → the artifact is re-derived, never patched</div>
+
+<h2>The ledger, right now</h2>
+<p>12 live entries: 6 self-directed work, 6 professional
+footnotes. Span: 2007-12 to present. Maturity: analysis: 1, deployed: 3, design: 1, development: 1, production-employment: 6. 55 distinct skills exercised.
+Every entry carries at least one evidence locator; imported records and untracked-file
+evidence carry their honesty notes into the rendered output.</p>
+
+<h2>The projections</h2>
+<table>
+<tr><th>id</th><th>audience</th><th>selection</th><th>outputs</th></tr>
+<tr><td class='mono'>agent-architect</td><td>Agent-architect and applied-AI role applications. Review draft until Scott approves; upload-ready packets still go through employment_ops.</td><td>6 work entries, 6 footnotes</td><td class='mono'>artifacts/resume-engine/agent-architect/</td></tr><tr><td class='mono'>consulting-pitch</td><td>Consulting and fractional-engineering pitches. Review draft until Scott approves; no outreach is sent by this engine.</td><td>6 work entries, 6 footnotes</td><td class='mono'>artifacts/resume-engine/consulting-pitch/</td></tr><tr><td class='mono'>patronage-page</td><td>Patronage and supporter surface for the Hearth &amp; Code ecosystem. Public-facing draft; Scott reviews and opens each public link before public</td><td>6 work entries, 6 footnotes</td><td class='mono'>artifacts/resume-engine/patronage-page/</td></tr>
+</table>
+
+<h2>The acceptance predicates</h2>
+<table>
+<tr><th>id</th><th>predicate</th><th>check</th></tr>
+<tr><td class='mono'>A1</td><td>Ledger schema: required fields, enums, unique ids, ordered dates</td><td class='mono'>python3 -m resume_engine validate</td></tr><tr><td class='mono'>A2</td><td>Append-only: committed entries are an exact prefix; corrections via supersedes</td><td class='mono'>python3 -m resume_engine validate</td></tr><tr><td class='mono'>A3</td><td>Evidence on every entry; every projection reference resolves</td><td class='mono'>python3 -m resume_engine validate</td></tr><tr><td class='mono'>A4</td><td>Deterministic rendering; ledger and spec digests stamped on every artifact</td><td class='mono'>pytest tests/test_resume_engine.py</td></tr><tr><td class='mono'>A5</td><td>On-disk artifacts match re-derivation; hand-patching is detected</td><td class='mono'>python3 -m resume_engine check</td></tr><tr><td class='mono'>A6</td><td>No private entries, no phone, no superseded entries in any output</td><td class='mono'>pytest tests/test_resume_engine.py</td></tr><tr><td class='mono'>A7</td><td>Every projection renders work entries, footnotes, and skills</td><td class='mono'>pytest tests/test_resume_engine.py</td></tr>
+</table>
+<p class="muted">Recorded results, including pre-existing failures honestly attributed, live in the
+build receipts under docs/operations/ (verified:false, non-self-authorizing). This page
+states the predicates and their commands; it embeds no unrun measurement.</p>
+
+<h2>The code map</h2>
+<table>
+<tr><th>path</th><th>role</th></tr>
+<tr><td class="mono">profile/experience-ledger.v1.yaml</td><td>canonical append-only ledger</td></tr>
+<tr><td class="mono">resume_engine/projections.v1.yaml</td><td>audience specs (headline, summary, selection)</td></tr>
+<tr><td class="mono">resume_engine/ledger.py</td><td>validation, git-prefix append-only check, byte-preserving append</td></tr>
+<tr><td class="mono">resume_engine/render.py</td><td>deterministic md/html/manifest rendering, drift check, this page</td></tr>
+<tr><td class="mono">resume_engine/__main__.py</td><td>CLI: validate · render · check · append</td></tr>
+<tr><td class="mono">tests/test_resume_engine.py</td><td>acceptance tests A1 to A7</td></tr>
+<tr><td class="mono">docs/DESIGN.md</td><td>schema, discipline, seed provenance, boundaries</td></tr>
+</table>
+
+<h2>Boundaries</h2>
+<p>The engine submits nothing, sends nothing, and changes no public profile. Phone numbers
+never render; private-sensitivity entries never render; superseded entries never render.
+Outputs are review drafts until the owner approves them. Evidence locators are
+recording-time snapshots: a digest that drifts later means the source moved, and
+re-verification is a separate recorded act.</p>
+
+<div class="stamp">ledger sha256:bab1fd3f39376062 · spec sha256:9aff224762de7fe4 · derived, never hand-edited · re-render: python3 -m resume_engine render</div>
+</div></body></html>

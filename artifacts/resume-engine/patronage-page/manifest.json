@@ -1,0 +1,30 @@
+{
+  "entries": [
+    "exp-0001-liber-hecate-harness",
+    "exp-0002-fleet-orchestration",
+    "exp-0004-evolutionary-paas",
+    "exp-0012-resume-engine",
+    "exp-0003-paper-review-series",
+    "exp-0005-curriculum-curation-pipeline"
+  ],
+  "footnotes": [
+    "exp-0006-healthify",
+    "exp-0007-cryptional",
+    "exp-0008-ibm-watson-health",
+    "exp-0009-dialogtech",
+    "exp-0010-american-greetings",
+    "exp-0011-factset"
+  ],
+  "ledger_path": "profile/experience-ledger.v1.yaml",
+  "ledger_sha256": "bab1fd3f393760624f5aade10987f93d156b4f3104267ecfe29ff8205b534513",
+  "ledger_updated": "2026-12-06",
+  "outputs": {
+    "resume.html": "4dc2c2ee75cd478d2925d59b01b7f274e8e86b401c4bd0c4d0b5d0f613c5fac3",
+    "resume.md": "a65257968808d1e83f8b343278aa22f533e761550a67ac1989733d542aa3ec58"
+  },
+  "projection": "patronage-page",
+  "renderer_version": "1.0.0",
+  "schema": "resume-projection-manifest/v1",
+  "spec_path": "resume_engine/projections.v1.yaml",
+  "spec_sha256": "9aff224762de7fe4b1587a88c49d688f290438d850373139f84f3c6660c4bc68"
+}

@@ -1,0 +1,9 @@
+Dual license
+============
+
+Code (resume_engine/, tests/, Makefile, pyproject.toml): MIT License, see LICENSE-MIT.
+Prose and ledger content (README.md, docs/, profile/, artifacts/, projection
+headlines and summaries): Creative Commons Attribution 4.0 International
+(CC-BY-4.0), see LICENSE-CC-BY-4.0.
+
+Copyright (c) 2026 Scott Rallya.

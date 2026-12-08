@@ -1,0 +1,129 @@
+version: 1
+schema: resume-projections/v1
+# Canonical authored projection specs. Selection lives here, never in the
+# ledger entries, so adding an audience never touches append-only history.
+# Headlines and summaries are authored candidates: Scott reviews before any
+# external use. Phone is never rendered by this engine (see docs/DESIGN.md).
+projections:
+  - id: agent-architect
+    audience: >-
+      Agent-architect and applied-AI role applications. Review draft until
+      Scott approves; upload-ready packets still go through employment_ops.
+    headline: >-
+      Applied AI and agentic systems engineer: knowledge engineering,
+      orchestration, provenance, and human-reviewed automation.
+    summary: >-
+      I build agentic systems where governance is an engineering constraint.
+      My current work is Liber Hecate, a Rust agentic ecosystem with a
+      digest-pinned governance kernel, and the orchestration cockpit that
+      runs sixteen parallel agent lanes through one append-only evidence
+      ledger. Before that I deployed a verification-gated curriculum curation
+      pipeline serving 47,000+ documents on a self-managed k3s cluster.
+      Over ten years of production backend and SRE work across 2007 to 2020:
+      real-time financial data, call-platform ML, HIPAA-grade encryption
+      pipelines, and fleet-scale automation. Between 2020 and 2025 I stepped
+      away from employment for personal reasons, then returned to independent
+      research and building. This resume is itself generated from a
+      provenance-bearing work ledger; the engine that generates it lives
+      alongside it.
+    entry_ids:
+      - exp-0001-liber-hecate-harness
+      - exp-0002-fleet-orchestration
+      - exp-0005-curriculum-curation-pipeline
+      - exp-0003-paper-review-series
+      - exp-0012-resume-engine
+      - exp-0004-evolutionary-paas
+    footnote_ids:
+      - exp-0006-healthify
+      - exp-0007-cryptional
+      - exp-0008-ibm-watson-health
+      - exp-0009-dialogtech
+      - exp-0010-american-greetings
+      - exp-0011-factset
+    contact:
+      location: true
+      email: true
+      public_links: true
+
+  - id: consulting-pitch
+    audience: >-
+      Consulting and fractional-engineering pitches. Review draft until
+      Scott approves; no outreach is sent by this engine.
+    headline: >-
+      Agentic systems consulting: architecture, orchestration, and delivery
+      you can audit.
+    summary: >-
+      I design and ship AI-assisted systems with provenance built in, and I
+      bring over ten years of production delivery across 2007 to 2020 behind
+      the design work. Recent builds of my own: a deployed curriculum curation
+      pipeline (47,000+ documents, verification-gated, Docker on k3s), a
+      platform architecture with bring-your-own-key custody design, and an
+      orchestration practice that runs sixteen parallel agent lanes through
+      evidence-bearing dispatch and review gates. Between 2020 and 2025 I
+      stepped away from employment for personal reasons, then returned to
+      independent research and building. Earlier production work spans SRE at
+      IBM Watson Health scale (2,000+ servers), zero-downtime Elasticsearch
+      operations at roughly 10 million call minutes per month, and
+      compliance-grade encryption pipelines in health tech. I work
+      source-first: every claim I make about a system resolves to an artifact
+      you can inspect.
+    entry_ids:
+      - exp-0005-curriculum-curation-pipeline
+      - exp-0004-evolutionary-paas
+      - exp-0002-fleet-orchestration
+      - exp-0012-resume-engine
+      - exp-0001-liber-hecate-harness
+      - exp-0003-paper-review-series
+    footnote_ids:
+      - exp-0006-healthify
+      - exp-0007-cryptional
+      - exp-0008-ibm-watson-health
+      - exp-0009-dialogtech
+      - exp-0010-american-greetings
+      - exp-0011-factset
+    contact:
+      location: true
+      email: true
+      public_links: true
+
+  - id: patronage-page
+    audience: >-
+      Patronage and supporter surface for the Hearth & Code ecosystem.
+      Public-facing draft; Scott reviews and opens each public link before
+      publication (AGENTS.md section 10).
+    headline: >-
+      Building Liber Hecate: an agentic operating system for doing any domain
+      work computationally, with AI and emergent intelligence as collaborators.
+    summary: >-
+      I am building an ecosystem, not a chatbot wrapper. Liber Hecate is a
+      Rust agentic operating system where knowledge work runs through typed
+      tools, provenance-bearing ledgers, and a governance kernel that keeps
+      every effect human-released. The fleet that builds it is itself the
+      demonstration: sixteen parallel agent lanes, one append-only ledger,
+      owner rulings recorded as evidence. The business direction is a
+      toolmaker platform on a patronage model, where users keep custody of
+      their own provider keys. The path here ran through over ten years of
+      production engineering across 2007 to 2020, from real-time market data
+      to health-tech encryption pipelines. Between 2020 and 2025 I stepped
+      away from employment for personal reasons, then returned to independent
+      research and building at the frontier. Everything I claim is inspectable:
+      this page is generated from the same evidence ledger that generates my
+      resume.
+    entry_ids:
+      - exp-0001-liber-hecate-harness
+      - exp-0002-fleet-orchestration
+      - exp-0004-evolutionary-paas
+      - exp-0012-resume-engine
+      - exp-0003-paper-review-series
+      - exp-0005-curriculum-curation-pipeline
+    footnote_ids:
+      - exp-0006-healthify
+      - exp-0007-cryptional
+      - exp-0008-ibm-watson-health
+      - exp-0009-dialogtech
+      - exp-0010-american-greetings
+      - exp-0011-factset
+    contact:
+      location: true
+      email: true
+      public_links: true

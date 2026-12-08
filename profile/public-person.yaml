@@ -1,0 +1,13 @@
+# Public contact block. hello@hearthandcode.dev is the owner's public address
+# (redirects to his private inbox). No phone by construction.
+person:
+  name: Scott Rallya
+  location: Cuyahoga Falls, OH
+  contact:
+    email: hello@hearthandcode.dev
+  public_profiles:
+    portfolio: https://hearthandcode.dev and https://blog.hearthandcode.dev
+    github: https://github.com/hearthandcode and https://github.com/fractalis
+    linkedin: https://linkedin.com/in/srallya
+    professional_social: https://x.com/HearthandCode
+    website: https://hearthandcode.dev

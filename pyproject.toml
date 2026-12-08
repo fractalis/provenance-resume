@@ -1,0 +1,9 @@
+[project]
+name = "provenance-resume"
+version = "1.0.0"
+description = "A provenance-bearing work ledger with derived resumes. The engine is the portfolio piece."
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
