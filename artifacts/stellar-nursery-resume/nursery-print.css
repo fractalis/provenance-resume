@@ -1,0 +1,129 @@
+/* ─── NURSERY · Layer A — ATS-first print skin ─────────────────────────────
+   Source: EMBER-CIRCUIT-II-STELLAR-NURSERY.md rev 2.1, light-ground
+   derivation. Dark tokens stay behind; their structure crosses over.
+   Contrast measured: ink 13.9:1, ink-soft 6.2:1, kicker 5.4:1,
+   filigree-line decorative, starfire accent ≥4.5:1 as text. */
+
+:root {
+  --paper: #FBF7EF;        /* cool parchment ground */
+  --ink: #191233;          /* --text-primary inverted: cool violet-black */
+  --ink-soft: #5A5170;     /* --text-tertiary inverted */
+  --kicker: #6B5A9E;       /* --nebula-ink, darkened for light ground */
+  --filigree: #A8832E;     /* --filigree, darkened: gold is the seam */
+  --starfire: #C43A17;     /* --starfire, darkened: ignition, not decoration */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 10pt; }
+
+body {
+  font-family: "Source Serif 4", Georgia, Cambria, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.42;
+}
+
+.resume { max-width: 7.5in; margin: 0 auto; padding: 0.55in 0.6in 0.5in; }
+
+/* The hood: generous drape above the first line — negative space, not ink */
+.hood { margin-bottom: 14pt; }
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26pt;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  border-bottom: 2px solid var(--starfire);   /* ignition: one rule, the name's seam */
+  padding-bottom: 3pt;
+}
+
+.headline {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 10.5pt;
+  color: var(--ink-soft);
+  margin-top: 4pt;
+}
+
+.contact {
+  list-style: none;
+  margin-top: 6pt;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 8.8pt;
+  color: var(--ink-soft);
+}
+.contact li { display: inline; }
+.contact li:not(:last-child)::after { content: " · "; color: var(--filigree); }
+.contact a { color: var(--kicker); text-decoration: none; }
+
+/* Section rule: gold is the seam — hairlines only, never a fill */
+h2 {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;              /* filigree tracking on ritual labels only */
+  color: var(--ink);
+  border-bottom: 1px solid var(--filigree);
+  margin: 13pt 0 6pt;
+  padding-bottom: 2pt;
+}
+
+.kicker {
+  font-size: 7.5pt;
+  color: var(--kicker);
+  letter-spacing: 0.18em;
+  margin-right: 5pt;
+}
+
+p, li { font-size: 9.6pt; }
+
+.skills dt {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 8.6pt;
+  font-weight: 600;
+  color: var(--kicker);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4pt;
+}
+.skills dd { font-size: 9.2pt; margin-left: 0; }
+
+/* Roles */
+.role { margin-bottom: 9pt; break-inside: avoid; }
+.role h3 {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 10.4pt;
+  font-weight: 650;
+  display: inline;
+}
+.role.lead h3 { font-size: 11pt; }
+.org { display: inline; font-size: 9.8pt; }
+.org .sep { color: var(--filigree); }
+.meta, .when {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 8.4pt;
+  color: var(--ink-soft);
+}
+.when { margin-top: 1pt; }
+.present { color: var(--starfire); font-weight: 600; }  /* the ignition lives on 'present' */
+.clause { margin-top: 1.5pt; font-size: 9.3pt; }
+
+/* Starfire is ignition: bullet seeds only */
+.role ul { margin: 3pt 0 0; padding-left: 14pt; }
+.role li { margin: 2pt 0; }
+.role li::marker { color: var(--starfire); }
+
+.seam { margin-top: 12pt; border-top: 1px solid var(--filigree); padding-top: 5pt; }
+.note { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 7.8pt; color: var(--ink-soft); }
+
+a { color: var(--kicker); }
+
+@page { size: Letter; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .resume { max-width: none; padding: 0.5in 0.6in; }
+  .role { break-inside: avoid; }
+  a { text-decoration: none; }
+}

@@ -73,6 +73,33 @@ def test_public_person_fallback(tmp_path: Path) -> None:
         assert "public-person.yaml" in str(exc)
 
 
+def test_public_repo_pdf_without_private_sources(tmp_path: Path) -> None:
+    """The public repo re-derives PDFs with no private canonical/resume-source."""
+    import pytest
+    pytest.importorskip("weasyprint")
+    pytest.importorskip("pypdf")
+    from resume_engine.pdf import render_all_pdf
+    src_root = Path(__file__).resolve().parents[1]
+    for rel in (LEDGER_REL, SPEC_REL, Path("profile/public-person.yaml"),
+                Path("profile/public-education.yaml"),
+                Path("artifacts/stellar-nursery-resume/nursery-print.css"),
+                Path("artifacts/stellar-nursery-resume/nursery-letter.css")):
+        src = src_root / rel
+        if not src.exists():
+            continue
+        dest = tmp_path / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(src.read_bytes())
+    assert not (tmp_path / "profile/canonical-profile.yaml").exists()
+    assert not (tmp_path / "profile/career-record/resume-source.yaml").exists()
+    messages, errors = render_all_pdf(tmp_path)
+    assert errors == [] and len(messages) == 3
+    from pypdf import PdfReader
+    text = "\n".join(pg.extract_text() for pg in PdfReader(
+        tmp_path / "artifacts/resume-engine/agent-architect/resume.pdf").pages)
+    assert "Rensselaer" in text  # degree from the public education fallback
+
+
 def test_public_repo_self_rederivation(tmp_path: Path) -> None:
     """The public repo shape re-derives its own artifacts with no private files."""
     entry = _unchecked_entry()

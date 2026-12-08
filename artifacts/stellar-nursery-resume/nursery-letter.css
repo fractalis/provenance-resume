@@ -1,0 +1,74 @@
+/* ─── NURSERY · Letter skin — immaculate professional cover letter ───────────
+   Same Nebula tokens as the resume print skin (EC-II rev 2.1 light-ground
+   derivation), tuned for a cover letter: clean white ground, generous 1in
+   margins, clear paragraph separation, slightly larger reading type. The
+   house identity is a light touch (the name's seam, the kicker contact); the
+   presentation is professional first. Source-bound to the Stellar Nursery. */
+
+:root {
+  --paper: #FFFFFF;        /* clean white: a professional letter */
+  --ink: #191233;          /* cool violet-black */
+  --ink-soft: #5A5170;
+  --kicker: #6B5A9E;
+  --filigree: #A8832E;
+  --starfire: #C43A17;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 10.5pt; }
+
+body {
+  font-family: "Source Serif 4", Georgia, Cambria, serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.42;
+}
+
+.letter { max-width: 6.9in; margin: 0 auto; }
+
+/* The header: name with the single starfire seam, contact beneath */
+.hood { margin-bottom: 16pt; }
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20pt;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  border-bottom: 1.5px solid var(--starfire);
+  padding-bottom: 3pt;
+}
+.contact {
+  list-style: none;
+  margin-top: 6pt;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 9pt;
+  color: var(--ink-soft);
+}
+.contact li { display: inline; }
+.contact li:not(:last-child)::after { content: " · "; color: var(--filigree); }
+.contact a { color: var(--kicker); text-decoration: none; }
+
+/* The body: clear paragraph separation — paragraphs never bleed together */
+.body p { margin: 0 0 10pt; font-size: 10.5pt; }
+.body p.salutation { margin-bottom: 10pt; }
+.body p.close { margin-top: 12pt; margin-bottom: 0; }
+.body .signature {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 12pt;
+  font-weight: 600;
+  margin-top: 3pt;
+}
+
+.seam { margin-top: 16pt; border-top: 1px solid var(--filigree); padding-top: 5pt; }
+.note { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: var(--ink-soft); }
+
+a { color: var(--kicker); }
+
+@page { size: Letter; margin: 0.8in; }
+@media print {
+  body { background: #fff; }
+  .letter { max-width: none; }
+  .body p { orphans: 3; widows: 3; }
+  a { text-decoration: none; }
+}

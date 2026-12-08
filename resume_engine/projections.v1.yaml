@@ -4,6 +4,89 @@ schema: resume-projections/v1
 # ledger entries, so adding an audience never touches append-only history.
 # Headlines and summaries are authored candidates: Scott reviews before any
 # external use. Phone is never rendered by this engine (see docs/DESIGN.md).
+
+# Authored PDF layout config (Stellar Nursery / Nebula print skin). Reviewable.
+skill_groups:
+  - label: Languages & Runtimes
+    skills: [rust, python, ruby, csharp, elixir, jruby, django, fastapi, tokio-async]
+  - label: AI & Agent Systems
+    skills: [agent-orchestration, multi-agent-orchestration, llm-tooling, retrieval-augmented-generation,
+             mcp-tooling, tensorflow, audio-signal-processing, formal-methods-integration,
+             literature-review, falsification-first-method, architecture-evaluation, epistemic-labeling]
+  - label: Data & Knowledge
+    skills: [knowledge-graphs, elasticsearch, market-data, distributed-systems, data-pipelines,
+             yaml-state-surfaces, provenance-engineering, decision-records, drift-detection,
+             deterministic-rendering, acceptance-testing]
+  - label: Infrastructure & Delivery
+    skills: [kubernetes, docker, ansible, puppet, elk-stack, azure, devops, sre, encryption-pipelines,
+             hipaa-compliance, pci-dss, rest-apis, telephony, cross-platform, systems-architecture,
+             governance-design, technical-dispatch, platform-architecture, security-design,
+             byok-key-custody, product-design, technical-leadership, consulting]
+education:
+  degree_source: profile/career-record/resume-source.yaml#education[0]
+  independent_study:
+    title: Independent Research, Applied AI and Agentic Systems
+    institution: Self-directed (Hearth & Code)
+    years: 2020 to present
+    note: Independent research and engineering study, not an accredited degree.
+selected_projects:
+  - name: provenance-resume
+    status: public, deployed
+    description: The engine that generates this resume, with its evidence ledger and checks.
+    url: https://github.com/fractalis/provenance-resume
+# Authored PDF compression (owner ruling 2026-12-07: 2 pages per resume). Page 1
+# hooks with the house as proof of skill; the deep-work period compresses to
+# concrete bullets with artifact links; earlier career to achievement lines. The
+# narrative lives in the cover letters; the resume proves capability. Each bullet
+# carries entry_ref provenance to the canonical ledger. Reviewable authored config.
+pdf_compression:
+  recent_work_heading: Recent Independent Work
+  recent_work_bullets:
+    - text: >-
+        Liber Hecate: a Rust agentic operating system with an async agent daemon, a
+        provider abstraction layer, document RAG, and a typed sigil language for
+        executable knowledge; 2,221 commits on main, 74 daemon tests green.
+      entry_ref: exp-0001-liber-hecate-harness
+      link: https://hearthandcode.dev
+    - text: >-
+        Adopted the Essential Sixteen (ESS-16) dimension standard as a typed contract
+        layer with a digest-pinned catalog manifest; the runtime verifies the
+        governance kernel before any effect.
+      entry_ref: exp-0001-liber-hecate-harness
+    - text: >-
+        Operate a sixteen-lane agent fleet through one append-only evidence ledger:
+        owner rulings recorded as evidence, lane gates that verify before landing, a
+        derived report stamped with the ledger digest.
+      entry_ref: exp-0002-fleet-orchestration
+    - text: >-
+        Reviewed seven recent agent-harness papers against the live architecture with a
+        fixed verdict vocabulary and epistemic labels; extracted two concrete design
+        adoptions.
+      entry_ref: exp-0003-paper-review-series
+    - text: >-
+        Built and published provenance-resume: the engine that generates this resume
+        from an append-only ledger, with drift checks and an evidence-freshness sensor;
+        public, mirrored on GitHub and Forgejo.
+      entry_ref: exp-0012-resume-engine
+      link: https://github.com/fractalis/provenance-resume
+    - text: >-
+        Deployed a verification-gated curriculum curation pipeline: 47,000+ documents
+        across 30+ corpora, 30 FastMCP tools, a NetworkX knowledge graph, Docker on a
+        self-managed k3s cluster.
+      entry_ref: exp-0005-curriculum-curation-pipeline
+  earlier_career:
+    - {title: Backend Software Engineer, org: Healthify (acquired by WellSky), dates: 2019 – 2020,
+       achievement: Technical epic lead; HIPAA-grade PGP encryption pipeline; client-facing Ruby REST APIs with Swagger contracts.}
+    - {title: Founder & Software Consultant, org: Cryptional LLC, dates: 2018 – 2019,
+       achievement: Azure data pipelines for a financial-services client; full-lifecycle C# web delivery.}
+    - {title: Site Reliability Engineer, org: IBM Watson Health, dates: 2017 – 2018,
+       achievement: Ansible/Puppet automation across 2,000+ servers; ELK auth backends; Elixir/Phoenix prototyping.}
+    - {title: Senior Backend Software Engineer, org: DialogTech (now Invoca), dates: 2014 – 2017,
+       achievement: TensorFlow spam-call classifier; zero-downtime Elasticsearch upgrade at ~10M call minutes/month; JRuby IVR.}
+    - {title: Web Developer, org: American Greetings, dates: 2011 – 2013,
+       achievement: Python/Django IP-catalog platform; PCI DSS compliance improvements.}
+    - {title: Software Engineer, org: FactSet Research Systems, dates: 2007 – 2009,
+       achievement: Distributed real-time market-data routing across OpenVMS/Linux/Windows; C# web services; 32-to-64-bit migration.}
 projections:
   - id: agent-architect
     audience: >-
@@ -24,8 +107,8 @@ projections:
       pipelines, and fleet-scale automation. Between 2020 and 2025 I stepped
       away from employment for personal reasons, then returned to independent
       research and building. This resume is itself generated from a
-      provenance-bearing work ledger; the engine that generates it lives
-      alongside it.
+      provenance-bearing work ledger; the engine and the ledger are public at
+      github.com/fractalis/provenance-resume.
     entry_ids:
       - exp-0001-liber-hecate-harness
       - exp-0002-fleet-orchestration

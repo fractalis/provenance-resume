@@ -85,3 +85,13 @@ content (`LICENSE-CC-BY-4.0`). See `LICENSE`.
 This repository is mirrored on GitHub and on the house Forgejo
 (git.hearthandcode.dev): the reach and the sovereignty. Both carry the same
 commits.
+
+## PDF resumes and cover letters
+
+The engine also derives Nebula-branded PDF resumes (`make resume-pdf`) using the
+Stellar Nursery print skin: the house visual grammar on a light, single-column,
+ATS-respecting ground, settled at two pages per resume. The PDF drift guarantee
+is semantic (extracted text + page count + digest stamp); the markdown and HTML
+stay byte-identical. A generic cover-letter set (`make resume-letters`) renders
+to markdown and a one-page Nebula PDF. Both are authored candidates flagged for
+review; the engine never submits them.

@@ -1,0 +1,11 @@
+# Public-safe education projection (source-bound to the retained import
+# profile/career-record/resume-source.yaml#education[0]). The public repo carries
+# this instead of the private import; the engine's PDF renderer falls back to it
+# when the private source is absent. The independent-study framing lives in the
+# projection spec (authored, AGENTS.md section 9: never an accredited degree).
+education:
+  - degree: Bachelor of Science, Computer Science and Psychology
+    institution: Rensselaer Polytechnic Institute (RPI)
+    location: Troy, NY
+    graduation_year: 2007
+    notes: Focus in programming language theory and formal methods

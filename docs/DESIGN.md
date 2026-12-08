@@ -277,3 +277,44 @@ spots. Both need the owner's word.
   external use. Generated packages remain drafts until human review.
 - Public links render as recorded in the canonical profile; AGENTS.md
   section 10 still requires opening each URL before external use.
+
+## 11. PDF resumes (the Nebula / Stellar Nursery print skin)
+
+The engine derives PDF resumes via `resume_engine/pdf.py` (`render-pdf`,
+`check-pdf`). The visual grammar is source-bound to the Stellar Nursery template
+(`artifacts/stellar-nursery-resume/nursery-print.css`, EC-II rev 2.1 light-ground
+derivation), which names and resolves the exact tension the owner posed: a dark
+nebula identity versus an ATS parser that wants high-contrast single-column text.
+
+Resolution: one semantic HTML source, the ATS-first print skin. The Nebula
+structure crosses into a light ground (parchment `#FBF7EF`, violet-black ink
+`#191233`, gold seam hairlines `#A8832E`, starfire ignition `#C43A17`, ritual
+small-caps kickers `#6B5A9E`); the dark skin stays for screen. The resume STANDS
+OUT through typography, the hood negative space, the gold seam, and the single
+starfire accent, while respecting ATS: single column, semantic order (Summary,
+Core Skills, Professional Experience, Education, Selected Projects), standard
+section vocabulary, selectable text, no tables or images in the flow, `@page`
+Letter, `break-inside: avoid` per role.
+
+Determinism: weasyprint's binary PDF carries font-subset randomness, so the PDF
+drift guarantee is SEMANTIC (extracted text + page count + visible digest stamp),
+not byte-identical. The md/html artifacts remain byte-checked. Education degree
+is read read-only from the retained import source; the independent-study line is
+authored framing (independent research/study, never an accredited degree). Phone
+is never rendered. Skill groups, education framing, and selected projects are
+authored config in the projection spec, digest-stamped and reviewable.
+
+## 12. Generic cover letters
+
+`resume_engine/cover-letters.v1.yaml` holds a generic set (NOT per-company):
+`agentic-engineer`, `consulting-fractional`, `build-in-public`. Authored in the
+Hearthside Meta-Architect register, rendered to md (review surface) + PDF (Nebula
+print skin) via `resume_engine/letters.py` (`render-letters`, `check-letters`).
+The gap is framed as a deep work period building AI skills (2020 to 2025),
+returned to active independent engineering May 2026, no health details. The house
+(the fleet, the harness, the goddesses as identity architecture) is highlighted
+as engineering depth with the kernel's non-claims preserved. These are review
+candidates flagged for the owner alongside the projection summaries; the engine
+never submits them. The per-company cover-letter route remains
+`profile/cover-letter-personalization.yaml` through `employment_ops` (distinct
+surface). Letter md is byte-checked; letter PDF is semantic-checked.

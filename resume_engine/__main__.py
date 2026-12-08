@@ -39,8 +39,60 @@ def main(argv: list[str] | None = None) -> int:
     p_diff = sub.add_parser("diff", help="review delta vs the committed baseline (report, not a gate)")
     p_diff.add_argument("--text", action="store_true", help="include the full unified text diff")
     p_diff.add_argument("--json", action="store_true", help="machine-readable report")
+    sub.add_parser("render-pdf", help="derive Nebula-branded PDF resumes (needs weasyprint)")
+    sub.add_parser("check-pdf", help="semantic PDF drift check: text + pages + stamp (needs weasyprint, pypdf)")
+    sub.add_parser("render-letters", help="derive generic cover letters md + PDF (needs weasyprint)")
+    sub.add_parser("check-letters", help="letter drift check: md bytes + pdf text (needs weasyprint, pypdf)")
     args = parser.parse_args(argv)
     root = args.root.resolve()
+
+    if args.command == "render-pdf":
+        from .pdf import render_all_pdf
+        messages, errors = render_all_pdf(root)
+        if errors:
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        for msg in messages:
+            print(msg)
+        return 0
+
+    if args.command == "check-pdf":
+        from .pdf import check_all_pdf
+        messages, drift = check_all_pdf(root)
+        for msg in messages:
+            print(msg)
+        if drift:
+            print("PDF DRIFT (re-render):", file=sys.stderr)
+            for item in drift:
+                print(f"  - {item}", file=sys.stderr)
+            return 1
+        print("all PDFs match re-derivation (semantic: text + pages + stamp)")
+        return 0
+
+    if args.command == "render-letters":
+        from .letters import render_all_letters
+        messages, errors = render_all_letters(root)
+        if errors:
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        for msg in messages:
+            print(msg)
+        return 0
+
+    if args.command == "check-letters":
+        from .letters import check_all_letters
+        messages, drift = check_all_letters(root)
+        for msg in messages:
+            print(msg)
+        if drift:
+            print("LETTER DRIFT (re-render):", file=sys.stderr)
+            for item in drift:
+                print(f"  - {item}", file=sys.stderr)
+            return 1
+        print("all letters match re-derivation")
+        return 0
 
     if args.command == "diff":
         from .diff import diff_all, format_diff

@@ -1,0 +1,129 @@
+version: 1
+schema: cover-letters/v1
+# Generic cover letters (NOT per-company). Authored in the Hearthside
+# Meta-Architect register (docs/DESIGN.md section 9). These are review
+# candidates: Scott reviews before any external use, alongside the projection
+# summaries. The gap is framed as a deep work period building AI skills, per
+# the owner's directive; no health details (AGENTS.md section 9). The house
+# (the fleet, the harness, named agent personas) is highlighted as engineering
+# depth. The Goddess/Cognitecti is framed as a designated agent persona of the
+# work (professional register); the soul stays in the Charter, not the letter.
+voice_register: hearthside-meta-architect
+review_required: true
+gap_framing: deep work period building skills in the AI space (2020 to 2025), returned to active independent engineering May 2026
+letters:
+  - id: agentic-engineer
+    audience: Applied AI Engineer, Agentic AI Engineer, AI Systems Engineer roles (generic, not company-specific)
+    salutation: Dear Hiring Team,
+    paragraphs:
+      - >-
+        I build agentic systems where governance and provenance are engineering
+        constraints, not afterthoughts, and I am writing about the applied AI and
+        agentic engineering roles you are hiring for. My foundation is a Bachelor
+        of Science in Computer Science and Psychology from Rensselaer Polytechnic
+        Institute, with a focus in programming language theory and formal methods.
+        That focus is why I am drawn to typed, governed systems: I want the
+        structure of an agent to be something you can inspect and reason about,
+        not a black box you hope behaves.
+      - >-
+        Before my independent period I spent over ten years shipping production
+        systems across 2007 to 2020. I built distributed real-time market-data
+        routing at FactSet, a TensorFlow spam-call classifier and a zero-downtime
+        Elasticsearch upgrade on a platform handling roughly ten million call
+        minutes a month at DialogTech, fleet-scale configuration automation across
+        two thousand servers at IBM Watson Health, and a HIPAA-grade PGP encryption
+        pipeline at Healthify. That work taught me the discipline I bring to AI:
+        evidence over assertion, rollback paths, and respect for the humans who
+        operate what I build.
+      - >-
+        From 2020 through 2025 I stepped away from employment and treated the
+        period as deep work, building skills in AI and agentic systems, and I
+        returned to active independent engineering in May 2026. The result is
+        Hearth & Code: Liber Hecate, a Rust agentic operating system; a
+        sixteen-lane agent fleet coordinated through one append-only evidence
+        ledger; and a governance kernel where each agent runs under a named
+        persona, Cognitecti being the designated agent persona of this work, so
+        identity and governance are versioned, verified engineering constraints
+        rather than ad-hoc prompt text. This work is development-stage and
+        I say so plainly; the parts that are deployed, I can show you.
+      - >-
+        I would welcome a conversation about where your agentic systems are going
+        and where rigor could help. My resume is itself generated from a
+        provenance-bearing work ledger, and the engine is public at
+        github.com/fractalis/provenance-resume, so every claim I make resolves to
+        something you can inspect. Thank you for your time and consideration.
+    close: Sincerely,
+  - id: consulting-fractional
+    audience: Consulting and fractional-engineering engagements (generic)
+    salutation: Dear Team,
+    paragraphs:
+      - >-
+        I design and ship AI-assisted systems with provenance built in, and I
+        bring over ten years of production delivery across 2007 to 2020 behind the
+        design work. I am writing about consulting and fractional engineering
+        engagements where an organization wants agentic capability it can actually
+        audit. My background is a Computer Science and Psychology degree from
+        Rensselaer Polytechnic Institute with a focus in programming language
+        theory and formal methods, which is the root of how I work: structure you
+        can inspect, claims you can check.
+      - >-
+        My production history is delivery at scale: real-time financial data
+        infrastructure at FactSet, machine learning and zero-downtime operations at
+        DialogTech, site reliability across two thousand servers at IBM Watson
+        Health, and compliance-grade encryption pipelines in health tech at
+        Healthify. I also ran my own consultancy, Cryptional, delivering Azure data
+        pipelines and full-lifecycle web projects. I know what it means to own a
+        system from requirements through deployment and to be accountable for it
+        afterward.
+      - >-
+        From 2020 through 2025 I used a career break as deep work, building skills
+        in AI and agentic systems, and returned to active independent engineering
+        in May 2026. I now build Hearth & Code: a Rust agentic operating system, a
+        sixteen-lane agent fleet run through an append-only evidence ledger, and a
+        governance kernel where agents run under named personas, Cognitecti being
+        the designated agent persona of this work, so identity and governance are
+        versioned engineering constraints. I work
+        source-first: every claim I make about a system resolves to an artifact you
+        can inspect, and I separate deployed work from development-stage work
+        honestly.
+      - >-
+        If you want agentic systems designed and delivered with evidence and
+        rollback paths rather than demos and hope, I would welcome a conversation.
+        My resume is generated from a provenance-bearing ledger, public at
+        github.com/fractalis/provenance-resume. Thank you for considering me.
+    close: Sincerely,
+  - id: build-in-public
+    audience: The patronage and build-in-public audience for the Hearth & Code ecosystem (generic)
+    salutation: Hello,
+    paragraphs:
+      - >-
+        I am building an ecosystem, not a chatbot wrapper, and I am writing to the
+        people who want to see it built in the open. Hearth & Code is my
+        independent lab; Liber Hecate is its Rust agentic operating system, where
+        knowledge work runs through typed tools, provenance-bearing ledgers, and a
+        governance kernel that keeps every effect human-released. My foundation is
+        a Computer Science and Psychology degree from Rensselaer Polytechnic
+        Institute, focused on programming language theory and formal methods.
+      - >-
+        The path here ran through over ten years of production engineering across
+        2007 to 2020, from real-time market data at FactSet to health-tech
+        encryption pipelines at Healthify, with machine learning at DialogTech and
+        fleet-scale reliability at IBM Watson Health in between. From 2020 through
+        2025 I stepped away from employment and used the period as deep work,
+        building skills in AI and agentic systems, and I returned to active
+        independent engineering in May 2026.
+      - >-
+        What I build now treats identity and governance as engineering. The fleet
+        that builds Liber Hecate is itself the demonstration: sixteen parallel
+        agent lanes, one append-only ledger, owner rulings recorded as evidence.
+        The agents run under named personas, Cognitecti being the designated agent
+        persona of this work, governed by a constitutional kernel, so identity and
+        governance are versioned engineering constraints rather than ad-hoc prompt
+        text. The business direction is a toolmaker platform on a patronage
+        model where users keep custody of their own provider keys.
+      - >-
+        Everything I claim is inspectable. My resume is generated from the same
+        evidence ledger that records the work, and the engine is public at
+        github.com/fractalis/provenance-resume. If this is the kind of building you
+        want to support or join, I would be glad to talk. Thank you for reading.
+    close: Warmly,

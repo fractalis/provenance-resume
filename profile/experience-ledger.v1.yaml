@@ -6,12 +6,11 @@ append_only: true
 derived_from:
   source: employment-tools/profile/experience-ledger.v1.yaml (private repo)
   sha256: b826791d461c8522bc6ab9453eaa9695f2dd5687242a9b6d1a23236ecfffb66c
-  curated: '2026-12-07'
+  curated: '2026-12-08'
   rules:
-    - application-safe entries only (all 12 qualify)
-    - 'local-only evidence locators converted to kind: unchecked with honesty notes; identity preserved'
-    - repo-relative paths absent from the public tree converted to unchecked (same rule)
-    - no fabricated URLs; unchecked locators are an honest gap, not absence
+    - application-safe entries only
+    - local-only/absent evidence locators -> unchecked with honesty notes; identity preserved
+    - no fabricated URLs
 entries:
   - id: exp-0001-liber-hecate-harness
     kind: self-directed

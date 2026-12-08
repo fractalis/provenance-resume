@@ -16,15 +16,15 @@
     "exp-0011-factset"
   ],
   "ledger_path": "profile/experience-ledger.v1.yaml",
-  "ledger_sha256": "bab1fd3f393760624f5aade10987f93d156b4f3104267ecfe29ff8205b534513",
+  "ledger_sha256": "31d61d224e1b5dfb8fa12129798d3dd075953a80ab9bf9a05c33f89ef4406b24",
   "ledger_updated": "2026-12-06",
   "outputs": {
-    "resume.html": "2de53f185efcc8ebbc3fce040d6bd96c135b1cb98291c1781881ac1ad59d5d76",
-    "resume.md": "2b4bc9b11292b43fdb7aaea60ae4199e723a03cb62cf2bf4a9efa2b0d0a2b8b8"
+    "resume.html": "ed69b49a9d4e575a4bf3e0a80ea9966b4d4bcae1529fcafba6abdfc9dede6ade",
+    "resume.md": "841398bdb5a45b03c49e10696482766cd6aadf7e1b21824bd5e28f83cae44871"
   },
   "projection": "agent-architect",
   "renderer_version": "1.0.0",
   "schema": "resume-projection-manifest/v1",
   "spec_path": "resume_engine/projections.v1.yaml",
-  "spec_sha256": "9aff224762de7fe4b1587a88c49d688f290438d850373139f84f3c6660c4bc68"
+  "spec_sha256": "5452fe1fc02a48baae5caaca39287ba1e9d8006e91978b32ec77dab8da38ad10"
 }

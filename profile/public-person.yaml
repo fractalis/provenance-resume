@@ -1,5 +1,6 @@
-# Public contact block. hello@hearthandcode.dev is the owner's public address
-# (redirects to his private inbox). No phone by construction.
+# Public-safe contact projection. hello@hearthandcode.dev is the owner's public
+# address (redirects to his private inbox). No phone by construction. The public
+# repo carries this instead of the private canonical-profile.yaml.
 person:
   name: Scott Rallya
   location: Cuyahoga Falls, OH

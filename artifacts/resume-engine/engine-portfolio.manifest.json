@@ -1,13 +1,13 @@
 {
   "ledger_path": "profile/experience-ledger.v1.yaml",
-  "ledger_sha256": "bab1fd3f393760624f5aade10987f93d156b4f3104267ecfe29ff8205b534513",
+  "ledger_sha256": "31d61d224e1b5dfb8fa12129798d3dd075953a80ab9bf9a05c33f89ef4406b24",
   "ledger_updated": "2026-12-06",
   "outputs": {
-    "engine-portfolio.html": "ac1f6e8215b1714e6ef29755590f6f67433dc072a83e3bf7acfd17529975c798"
+    "engine-portfolio.html": "38b317e69d82b077fd7b49ec7701c3c78506a4c6a0d4107e7f5977fa975d487c"
   },
   "projection": "engine-portfolio",
   "renderer_version": "1.0.0",
   "schema": "resume-projection-manifest/v1",
   "spec_path": "resume_engine/projections.v1.yaml",
-  "spec_sha256": "9aff224762de7fe4b1587a88c49d688f290438d850373139f84f3c6660c4bc68"
+  "spec_sha256": "5452fe1fc02a48baae5caaca39287ba1e9d8006e91978b32ec77dab8da38ad10"
 }
